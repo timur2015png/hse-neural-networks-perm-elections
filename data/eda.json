@@ -1,0 +1,66 @@
+{
+  "rows": 26,
+  "unique_people": 19,
+  "campaigns": 5,
+  "by_year": {
+    "1996": 6,
+    "2000": 6,
+    "2017": 5,
+    "2020": 4,
+    "2025": 5
+  },
+  "by_split": {
+    "O": 17,
+    "V": 4,
+    "T": 5
+  },
+  "duplicates": 0,
+  "age_missing_before": 2,
+  "missing_model_values_after": 0,
+  "train_age_median": 51,
+  "age_min_observed": 33,
+  "age_max_observed": 69,
+  "share_min": 0.43,
+  "share_max": 82.06,
+  "share_median": 5.765000000000001,
+  "share_iqr_limits": [
+    -27.49375,
+    54.21625
+  ],
+  "share_iqr_flags": [
+    {
+      "year": 2017,
+      "name": "Решетников Максим Геннадьевич",
+      "share": 82.06
+    },
+    {
+      "year": 2020,
+      "name": "Махонин Дмитрий Николаевич",
+      "share": 75.69
+    },
+    {
+      "year": 2025,
+      "name": "Махонин Дмитрий Николаевич",
+      "share": 70.94
+    }
+  ],
+  "share_sums_by_year": {
+    "1996": 89.2,
+    "2000": 94.91,
+    "2017": 97.69,
+    "2020": 97.33,
+    "2025": 98.26
+  },
+  "imputed_rows": [
+    {
+      "year": 1996,
+      "name": "Ильиных Владимир Владимирович",
+      "age": 51
+    },
+    {
+      "year": 1996,
+      "name": "Новиков Александр Михайлович",
+      "age": 51
+    }
+  ]
+}

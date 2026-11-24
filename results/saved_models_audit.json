@@ -1,0 +1,61 @@
+[
+  {
+    "file": "1.np4",
+    "sha256": "d5850d3b7b6b4d0baa42d671e25b9b8caf596644f8113876614dc453e9709004",
+    "architecture": [
+      3,
+      1
+    ],
+    "output_activation": "ActivationLinear",
+    "iterations": 40,
+    "final_errors": {
+      "TrainError": 8.122614169844004,
+      "TestError": 3.8643486348497467
+    }
+  },
+  {
+    "file": "3 1 1 v2.np4",
+    "sha256": "08a8487d40d369f25c8c68a26265921c465bac02336c5716c1ea5c15d6db54b9",
+    "architecture": [
+      3,
+      1,
+      1
+    ],
+    "output_activation": "ActivationTANH",
+    "iterations": 40,
+    "final_errors": {
+      "TrainError": 8.004733681008364,
+      "TestError": 0.08337992291100939
+    }
+  },
+  {
+    "file": "3 1 1.np4",
+    "sha256": "5314c114bbaa531f0fca70fedf044ba74d61ff87434eef080fc10a1dd091a241",
+    "architecture": [
+      3,
+      1,
+      1
+    ],
+    "output_activation": "ActivationLinear",
+    "iterations": 40,
+    "final_errors": {
+      "TrainError": 7.958478840530739,
+      "TestError": 0.1601676146595241
+    }
+  },
+  {
+    "file": "321.np4",
+    "sha256": "0a40d4627be4e03e61420ef5f8efe995ef0a789da74a42e739e292d72c64f627",
+    "architecture": [
+      3,
+      2,
+      1
+    ],
+    "output_activation": "ActivationLinear",
+    "iterations": 40,
+    "final_errors": {
+      "TrainError": 7.40169981767085,
+      "TestError": 2.297725410288721
+    }
+  }
+]
