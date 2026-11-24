@@ -1,0 +1,19 @@
+{
+  "age": {
+    "min": 2.906579319453811,
+    "max": 6.634723251997588,
+    "median": 5.610039601808971
+  },
+  "regional_head": {
+    "min": 15.711238960723874,
+    "max": 19.27705058398768,
+    "median": 17.96840713614388
+  },
+  "previous_perm_campaigns": {
+    "min": -0.926936850176173,
+    "max": 0.23279486163115348,
+    "median": -0.24217358852930054
+  },
+  "head_top_in_seeds": 10,
+  "all_checkpoints_reproduced": true
+}

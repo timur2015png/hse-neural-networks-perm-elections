@@ -1,0 +1,62 @@
+{
+  "source_sha256": "52b45ce4dc6e2af39c122cb2af44af53ec9b3b94ef49ae520e96d68f91db982a",
+  "python": "3.12.13",
+  "numpy": "1.26.4",
+  "sklearn": "1.5.2",
+  "features": [
+    "age",
+    "regional_head",
+    "previous_perm_campaigns"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "epochs": 1000,
+  "check_every": 10,
+  "selection": "minimum V MAE over checkpoints; matching architecture 3-1-1 retained for main comparison",
+  "selected_seed": 5,
+  "selected_epoch": 480,
+  "learning_rate": 0.01,
+  "alpha": 0.0,
+  "optimizer": "Adam",
+  "input_tanh": true,
+  "output": "linear",
+  "preprocessing": "MinMaxScaler(-1,1) fitted on O only; tanh applied to scaled inputs; y scaling fitted on O only; no clipping",
+  "limitation": "T was inspected in prior NeuroSimulator work; V has one campaign; same architecture does not imply same optimizer, scaling internals or weights.",
+  "test_python": {
+    "model": "Python 3-1-1",
+    "split": "T",
+    "seed": 5,
+    "epoch": 480,
+    "mae": 3.899800222188086,
+    "rmse": 5.594604873687922,
+    "max_abs": 11.149902854951815
+  },
+  "test_neurosimulator": {
+    "mae": 3.3720000000000008,
+    "rmse": 4.067944178083078,
+    "max_abs": 7.7769
+  },
+  "training_prior_participations_max": 1.0,
+  "test_prior_participations_max": 2.0,
+  "imputed_rows": 2,
+  "age_input_perturbation": [
+    {
+      "age_replacement": 40.0,
+      "mean_abs_prediction_change": 9.128161070074494
+    },
+    {
+      "age_replacement": 60.0,
+      "mean_abs_prediction_change": 2.3646597538285765
+    }
+  ]
+}
