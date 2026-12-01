@@ -1,0 +1,104 @@
+{
+  "lab1_truth_tables_pass": true,
+  "xor_search_configurations": 441,
+  "xor_search_best_correct": 3,
+  "manual_xor_correct": 4,
+  "seeds": [
+    0,
+    7
+  ],
+  "initialization": "uniform[-1,1]",
+  "order": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "activation": "logistic sigmoid, all three neurons",
+  "architecture": "2-2-1 (two computational layers, nine learned parameters)",
+  "loss": "mean squared error over all four truth-table rows; online updates use gradient of half squared error per row",
+  "stop_mse": 0.001,
+  "max_epochs": 100000,
+  "gradient_check_max_abs_difference": 4.8523858542370846e-11,
+  "runs": [
+    {
+      "eta": 0.1,
+      "seed": 0,
+      "converged": true,
+      "epochs": 19452,
+      "mse": 0.0009999709480037872,
+      "max_abs_error": 0.034138767085182,
+      "correct": 4,
+      "mse_epoch_400": 0.249361127692874,
+      "mse_epoch_1000": 0.24757377835184385
+    },
+    {
+      "eta": 0.5,
+      "seed": 0,
+      "converged": true,
+      "epochs": 7283,
+      "mse": 0.0009999958510161792,
+      "max_abs_error": 0.03498947959657974,
+      "correct": 4,
+      "mse_epoch_400": 0.24823145614878098,
+      "mse_epoch_1000": 0.18791314345278282
+    },
+    {
+      "eta": 1.0,
+      "seed": 0,
+      "converged": true,
+      "epochs": 2203,
+      "mse": 0.0009996083670728766,
+      "max_abs_error": 0.0377733750801724,
+      "correct": 4,
+      "mse_epoch_400": 0.20283087245480122,
+      "mse_epoch_1000": 0.006132303795090843
+    },
+    {
+      "eta": 0.1,
+      "seed": 7,
+      "converged": false,
+      "epochs": 100000,
+      "mse": 0.12520690340674367,
+      "max_abs_error": 0.5016349934976001,
+      "correct": 3,
+      "mse_epoch_400": 0.24882561264354736,
+      "mse_epoch_1000": 0.24414060706288268
+    },
+    {
+      "eta": 0.5,
+      "seed": 7,
+      "converged": false,
+      "epochs": 100000,
+      "mse": 0.12506389489758551,
+      "max_abs_error": 0.5079666945398165,
+      "correct": 3,
+      "mse_epoch_400": 0.19979895576317874,
+      "mse_epoch_1000": 0.13584741964045208
+    },
+    {
+      "eta": 1.0,
+      "seed": 7,
+      "converged": false,
+      "epochs": 100000,
+      "mse": 0.1251454280673756,
+      "max_abs_error": 0.5161242204700056,
+      "correct": 3,
+      "mse_epoch_400": 0.1413143789416999,
+      "mse_epoch_1000": 0.12807048064044027
+    }
+  ],
+  "implementation": "Python standard library; native GUI observations are recorded separately"
+}

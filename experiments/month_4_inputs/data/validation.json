@@ -1,0 +1,14 @@
+{
+  "rows": 26,
+  "splits": {
+    "O": 17,
+    "V": 4,
+    "T": 5
+  },
+  "month_counts": {
+    "12": 12,
+    "9": 14
+  },
+  "original_row_fields_preserved": true,
+  "source_sha256": "52b45ce4dc6e2af39c122cb2af44af53ec9b3b94ef49ae520e96d68f91db982a"
+}
