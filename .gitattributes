@@ -1,1 +1,2 @@
-experiments/month_4_inputs/data/*.csv -text whitespace=cr-at-eol
+data/*.csv -text whitespace=cr-at-eol
+archive/three_inputs/data/*.csv -text whitespace=cr-at-eol

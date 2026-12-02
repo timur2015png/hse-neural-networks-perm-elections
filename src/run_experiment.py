@@ -5,12 +5,12 @@ Packages may be installed in ./packages without changing the system environment.
 """
 from pathlib import Path
 import os, sys, json, csv, hashlib, itertools, platform
-R = Path(__file__).resolve().parent
+R = Path(__file__).resolve().parents[1]
 if (R/'packages').exists(): sys.path.insert(0,str(R/'packages'))
 os.environ['KERAS_BACKEND']='torch'
 os.environ['KERAS_TORCH_DEVICE']='cpu'
 os.environ['CUDA_VISIBLE_DEVICES']=''
-os.environ.setdefault('KERAS_HOME',str(R/'keras_config'))
+os.environ.setdefault('KERAS_HOME',str(R/'.keras'))
 import numpy as np
 import torch
 torch.set_num_threads(1)
@@ -18,8 +18,8 @@ torch.use_deterministic_algorithms(True)
 import keras
 
 DATA=R/'data'
-if not DATA.exists(): DATA=R.parent/'_dataset_month'/'data'
 OUT=R/'results'; OUT.mkdir(exist_ok=True)
+(R/'models').mkdir(exist_ok=True)
 def load(split):
     a=np.loadtxt(DATA/f'{split}_4_inputs.csv',delimiter=',',skiprows=1)
     return a[:,:4].astype('float32'),a[:,4:].astype('float32')
@@ -79,13 +79,13 @@ for arch,item in best_by_arch.items():
 sm=selected['summary']; model=models[sm['architecture']]
 inference_model=keras.models.clone_model(model)
 inference_model.set_weights(model.get_weights())
-inference_model.save(R/'selected_model.keras')
+inference_model.save(R/'models/selected_model.keras')
 weights=[a.tolist() for a in model.get_weights()]
 config={'features':['age','regional_head','previous_perm_campaigns','election_month'],
         'x_min':xmin.tolist(),'x_max':xmax.tolist(),'y_min':ymin,'y_max':ymax,
         'input_activation':'tanh','hidden_activation':'tanh','output_activation':'linear',
         'selected':sm,'weights':weights}
-(R/'weights_and_scaling.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
+(R/'models/weights_and_scaling.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
 def numpy_predict(x):
     z=np.tanh(sx(x))
     w=model.get_weights()

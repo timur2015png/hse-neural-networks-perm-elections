@@ -7,5 +7,7 @@ docs/
 *.docx
 *.pdf
 
-experiments/*/keras_config/
-experiments/*/packages/
+/.keras/
+/packages/
+
+keras_config/
