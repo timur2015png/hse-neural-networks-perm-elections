@@ -13,11 +13,13 @@ DATA=R/'data'
 a=np.loadtxt(DATA/'T_4_inputs.csv',delimiter=',',skiprows=1)
 lo=np.array(config['x_min']); hi=np.array(config['x_max'])
 x=(2*(a[:,:4]-lo)/(hi-lo)-1)
+# Восстанавливаем прогноз из JSON-весов, без обучения и вызова Keras-модели.
 z=np.tanh(x);w=[np.array(t) for t in config['weights']]
 if config['selected']['hidden']:z=np.tanh(z@w[0]+w[1]);w=w[2:]
 p=(z@w[0]+w[1]+1)*(config['y_max']-config['y_min'])/2+config['y_min']
 model=keras.models.load_model(R/'models/selected_model.keras',compile=False)
 pk=(keras.ops.convert_to_numpy(model(x.astype('float32'),training=False))+1)*(config['y_max']-config['y_min'])/2+config['y_min']
+# Прогноз из JSON должен совпасть с сохранённой моделью и таблицей результатов.
 assert np.allclose(p,pk,atol=5e-5), (p,pk)
 rows=list(csv.DictReader((R/'results/predictions_T.csv').open(encoding='utf-8-sig')))
 rows=[r for r in rows if r['architecture']==config['selected']['architecture']]

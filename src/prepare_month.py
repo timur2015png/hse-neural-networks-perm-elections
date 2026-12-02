@@ -33,6 +33,7 @@ def main(source, output):
     assert updated['metadata']['features'] == OLD_FEATURES
     rows = updated['rows']
     assert len(rows) == 26
+    # Из даты выборов извлекаем месяц; остальные значения строки сохраняем.
     for row in rows:
         expected, _ = CAMPAIGNS[row['year']]
         assert row['date'] == expected
@@ -50,6 +51,7 @@ def main(source, output):
     metadata['model_status'] = 'Dataset only. Existing three-input weights, forecasts and errors are not results of a retrained four-input model.'
     (output / 'perm_data_month.json').write_text(json.dumps(updated, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     headers = ['X1', 'X2', 'X3', 'X4', 'D1']
+    # Сохраняем исходное разбиение на обучение O, валидацию V и проверку T.
     for split, expected in [('O', 17), ('V', 4), ('T', 5)]:
         subset = [r for r in rows if r['split'] == split]
         assert len(subset) == expected

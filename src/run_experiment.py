@@ -25,6 +25,7 @@ def load(split):
     return a[:,:4].astype('float32'),a[:,4:].astype('float32')
 Xo,yo=load('O'); Xv,yv=load('V')
 assert len(Xo)==17 and len(Xv)==4
+# Диапазоны масштабирования определяем только по обучающим данным O.
 xmin=Xo.min(0); xmax=Xo.max(0); ymin=float(yo.min()); ymax=float(yo.max())
 def sx(x): return (2*(x-xmin)/(xmax-xmin)-1).astype('float32')
 def sy(y): return (2*(y-ymin)/(ymax-ymin)-1).astype('float32')
@@ -51,12 +52,14 @@ for hidden in [0,1,2]:
     for seed in SEEDS:
         model=build(hidden,seed); history=[]; best=None; best_weights=None
         for epoch in range(1,EPOCHS+1):
+            # Один шаг обучения на всех 17 примерах: вычисляем ошибку и обновляем веса.
             model.train_on_batch(sx(Xo),sy(yo))
             if epoch%CHECK==0:
                 po=predict(model,Xo); pv=predict(model,Xv)
                 mO=metrics(yo,po); mV=metrics(yv,pv)
                 history.append({'epoch':epoch,'O_mae':mO['mae'],'V_mae':mV['mae'],
                                 'O_mse':mO['rmse']**2,'V_mse':mV['rmse']**2})
+                # Сохраняем веса по ошибке на V; данные T в выборе не участвуют.
                 if best is None or mV['mae']<best['V']['mae']:
                     best={'architecture':arch,'hidden':hidden,'seed':seed,'epoch':epoch,'O':mO,'V':mV}
                     best_weights=[a.copy() for a in model.get_weights()]
@@ -93,7 +96,7 @@ def numpy_predict(x):
     return inv(z@w[0]+w[1])
 assert np.allclose(numpy_predict(Xt),predict(model,Xt),atol=2e-5)
 
-# Exact enumeration on four V cases; 200 random permutations on O.
+# Значимость: смотрим, насколько растёт MAE после перемешивания одного признака.
 pi=[]
 for split,x,y in [('O',Xo,yo),('V',Xv,yv)]:
     base=metrics(y,numpy_predict(x))['mae']
@@ -107,6 +110,7 @@ for split,x,y in [('O',Xo,yo),('V',Xv,yv)]:
         pi.append({'split':split,'feature':config['features'][j],'delta_mae':float(np.mean(deltas)),
                    'sd_permutations':float(np.std(deltas)),'permutations':len(perms)})
 assert next(p['delta_mae'] for p in pi if p['split']=='V' and p['feature']=='election_month')==0
+# Для сценариев меняем возраст и статус, фиксируя месяц 9 и прошлые участия 0.
 frozen=[]
 for head in [0,1]:
     for age in range(35,66):

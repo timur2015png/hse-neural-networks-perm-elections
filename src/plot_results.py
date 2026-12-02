@@ -10,6 +10,7 @@ O=R/'results'
 report=json.loads((O/'report.json').read_text(encoding='utf-8'))
 def read(name):
     with (O/name).open(encoding='utf-8-sig') as f:return list(csv.DictReader(f))
+# Графики строим по готовым таблицам, модель здесь не обучается.
 history=read('selected_learning.csv');pi=read('permutation_importance.csv');frozen=read('frozen_scenarios.csv')
 selected=report['selected']['architecture']
 pred=[r for r in read('predictions_T.csv') if r['architecture']==selected]
@@ -26,6 +27,7 @@ fig.tight_layout();fig.savefig(O/'learning.png',dpi=220);plt.close(fig)
 fig,axes=plt.subplots(2,2,figsize=(10,6.6))
 x=np.arange(5);w=.25
 actual=[float(r['actual']) for r in pred];yp=[float(r['prediction']) for r in pred]
+# Прогнозы выбранной сети Нейросимулятора перенесены с её экрана проверки.
 ns=[57.8514,4.3353,2.1153,12.6337,2.5733]
 for dx,v,label,c in [(-w,actual,'Факт','#555555'),(0,ns,'Нейросимулятор 4–1–1','#a6542b'),(w,yp,f'Keras {selected}','#256baf')]:
     axes[0,0].bar(x+dx,v,w,label=label,color=c)
